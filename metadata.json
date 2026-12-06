@@ -1,0 +1,6 @@
+{
+  "name": "Strata Heavy Lift",
+  "description": "Professional crane rental services and engineered heavy lifting solutions for construction, industrial machinery movement, equipment relocation, and infrastructure projects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

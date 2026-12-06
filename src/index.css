@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plum: #5B3758;
+  --color-plum-dark: #432641;
+  --color-plum-deep: #2F1A2E;
+  --color-berry: #B64C6D;
+  --color-berry-dark: #933956;
+  --color-coral: #F46A83;
+  --color-coral-hover: #E55570;
+  --color-blush: #F9ADA0;
+  --color-sage: #94C9A4;
+  --color-sage-dark: #6EA880;
+  --color-ivory: #FFF9F5;
+  --color-charcoal: #29242A;
+  --color-softgrey: #F1EEF0;
+  --color-palesage: #EAF3EB;
+  --color-warmbeige: #E9DDD7;
+
+  --font-display: "Sora", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-charcoal);
+    background-color: var(--color-ivory);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F46A83;
+    outline-offset: 2px;
+  }
+}
+
+/* Architectural engineering blueprint grids */
+.bg-engineering-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(148, 201, 164, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 201, 164, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-engineering-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(91, 55, 88, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(91, 55, 88, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Subtle mechanical cable sway & lifting-position indicator motion */
+@keyframes cable-sway {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes indicator-glide {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(14px);
+  }
+}
+
+@keyframes slow-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-cable-sway {
+  animation: cable-sway 5.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.animate-indicator-glide {
+  animation: indicator-glide 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.animate-slow-rotate {
+  animation: slow-rotate 90s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-cable-sway,
+  .animate-indicator-glide,
+  .animate-slow-rotate {
+    animation: none !important;
+  }
+}
